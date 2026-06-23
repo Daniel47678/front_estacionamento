@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Escolha o Perfil</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="container">
+    <div class="logo">
+      <h1>🅿 PARKING</h1>
+      <p id="saudacao">Olá! Como deseja acessar?</p>
+    </div>
+    <div class="perfil-cards">
+      <div class="perfil-card" onclick="escolherPerfil('atendente')">
+        <div class="icone">🧑‍💼</div>
+        <h3>Atendente</h3>
+        <p>Registrar entradas e saídas de veículos</p>
+      </div>
+      <div class="perfil-card" onclick="escolherPerfil('admin')">
+        <div class="icone">🛠️</div>
+        <h3>Admin</h3>
+        <p>Gerenciar o estacionamento e visualizar relatórios</p>
+      </div>
+    </div>
+  </div>
+  <script src="js/auth.js"></script>
+  <script>
+    const usuario = JSON.parse(localStorage.getItem('usuario'));
+    if (!usuario) window.location.href = 'login.html';
+    document.getElementById('saudacao').textContent = `Olá, ${usuario.email}! Como deseja acessar?`;
+
+    function escolherPerfil(perfil) {
+      localStorage.setItem('perfil', perfil);
+      if (perfil === 'admin') {
+        window.location.href = 'admin.html';
+      } else {
+        window.location.href = 'estacionamento.html';
+      }
+    }
+  </script>
+</body>
+</html>

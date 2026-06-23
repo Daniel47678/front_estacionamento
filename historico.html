@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Histórico</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <nav class="navbar">
+    <a class="navbar-logo" href="index.html">🅿 PARKING</a>
+    <div class="navbar-links">
+      <button class="btn btn-nav" onclick="window.location.href='admin.html'">Início Admin</button>
+      <button class="btn btn-nav" onclick="window.location.href='estacionamento.html'">Estacionamento</button>
+      <button class="btn btn-nav-ativo" onclick="window.location.href='historico.html'">Histórico</button>
+      <button class="btn btn-nav" onclick="window.location.href='index.html'">Página Inicial</button>
+      <button class="btn btn-nav" onclick="sair()">Sair</button>
+    </div>
+  </nav>
+
+  <div class="container-top">
+    <div class="tabela-wrapper">
+      <h3>Registros de hoje</h3>
+      <div id="mensagem" class="mensagem"></div>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Vaga</th>
+            <th>CPF</th>
+            <th>Placa</th>
+            <th>Entrada</th>
+            <th>Saída</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script>
+    verificarAcesso('admin');
+
+    function sair() {
+      localStorage.clear();
+      window.location.href = 'index.html';
+    }
+
+    function formatarData(valor) {
+      if (!valor) return '—';
+      const d = new Date(valor);
+      return d.toLocaleDateString('pt-BR') + ' ' + d.toLocaleTimeString('pt-BR');
+    }
+
+    async function carregarHistorico() {
+      const msg = document.getElementById('mensagem');
+      try {
+        const res = await fetch('http://localhost:3000/registros/historico');
+        const data = await res.json();
+        const tbody = document.getElementById('tbody');
+        if (!data.length) {
+          msg.textContent = 'Nenhum registro encontrado para hoje.';
+          msg.className = 'mensagem erro';
+          msg.style.display = 'block';
+          return;
+        }
+        tbody.innerHTML = data.map(r => `
+          <tr>
+            <td>${r.id}</td>
+            <td>${r.vaga}</td>
+            <td>${r.cpf_funcionario}</td>
+            <td>${r.placa}</td>
+            <td>${formatarData(r.entrada)}</td>
+            <td>${formatarData(r.saida)}</td>
+            <td><span class="badge ${r.status}">${r.status}</span></td>
+          </tr>
+        `).join('');
+      } catch (e) {
+        msg.textContent = 'Erro ao carregar histórico.';
+        msg.className = 'mensagem erro';
+        msg.style.display = 'block';
+      }
+    }
+
+    carregarHistorico();
+  </script>
+</body>
+</html>

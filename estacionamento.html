@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Estacionamento</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <nav class="navbar">
+    <a class="navbar-logo" href="index.html">🅿 PARKING</a>
+    <div class="navbar-links" id="navbar-links"></div>
+  </nav>
+
+  <div class="container-top">
+
+    <div class="config-grid" id="bloco-config" style="display:none">
+      <h3>Configurar estrutura do estacionamento</h3>
+      <div id="msg-config" class="mensagem"></div>
+      <div class="config-inline">
+        <input type="number" id="largura" placeholder="L" min="1" max="20">
+        <span>×</span>
+        <input type="number" id="altura" placeholder="A" min="1" max="20">
+      </div>
+      <button class="btn btn-primary" onclick="configurarGrid()">Salvar e gerar grid</button>
+    </div>
+
+    <div class="atendente-botoes" id="bloco-atendente" style="display:none">
+      <button class="btn btn-primary" onclick="abrirModal('entrada')">Registrar Entrada</button>
+      <button class="btn btn-danger" onclick="abrirModal('saida')">Registrar Saída</button>
+    </div>
+
+    <div class="grid-wrapper">
+      <h3>Mapa do estacionamento</h3>
+      <div id="msg-grid" class="mensagem"></div>
+      <div class="grid-vagas" id="grid-vagas"></div>
+      <div class="legenda">
+        <span><span class="bolinha" style="background:#27ae60"></span> Disponível</span>
+        <span><span class="bolinha" style="background:#c0392b"></span> Ocupada</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal">
+      <h3 id="modal-titulo">Registrar</h3>
+      <div id="msg-modal" class="mensagem"></div>
+      <div class="form-group">
+        <input type="text" id="modal-cpf" placeholder="CPF (000.000.000-00)" maxlength="14">
+        <input type="number" id="modal-vaga" placeholder="Número da vaga">
+        <input type="text" id="modal-placa" placeholder="Placa do veículo" maxlength="10">
+      </div>
+      <div class="modal-botoes">
+        <button class="btn btn-secondary" onclick="fecharModal()">Cancelar</button>
+        <button class="btn btn-primary" id="btn-confirmar" onclick="confirmarRegistro()">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/vagas.js"></script>
+  <script>
+    const perfil = localStorage.getItem('perfil');
+    const usuario = JSON.parse(localStorage.getItem('usuario'));
+    if (!usuario || !perfil) window.location.href = 'login.html';
+
+    function sair() {
+      localStorage.clear();
+      window.location.href = 'index.html';
+    }
+
+    const navLinks = document.getElementById('navbar-links');
+    if (perfil === 'admin') {
+      navLinks.innerHTML = `
+        <button class="btn btn-nav" onclick="window.location.href='admin.html'">Início Admin</button>
+        <button class="btn btn-nav-ativo" onclick="window.location.href='estacionamento.html'">Estacionamento</button>
+        <button class="btn btn-nav" onclick="window.location.href='historico.html'">Histórico</button>
+        <button class="btn btn-nav" onclick="window.location.href='index.html'">Página Inicial</button>
+        <button class="btn btn-nav" onclick="sair()">Sair</button>
+      `;
+      document.getElementById('bloco-config').style.display = 'block';
+    } else {
+      navLinks.innerHTML = `
+        <button class="btn btn-nav-ativo" onclick="window.location.href='estacionamento.html'">Estacionamento</button>
+        <button class="btn btn-nav" onclick="window.location.href='index.html'">Página Inicial</button>
+        <button class="btn btn-nav" onclick="sair()">Sair</button>
+      `;
+      document.getElementById('bloco-atendente').style.display = 'flex';
+    }
+
+    carregarGrid();
+  </script>
+</body>
+</html>

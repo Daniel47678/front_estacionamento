@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <nav class="navbar">
+    <a class="navbar-logo" href="index.html">🅿 PARKING</a>
+    <div class="navbar-links">
+      <button class="btn btn-nav-ativo" onclick="window.location.href='admin.html'">Início Admin</button>
+      <button class="btn btn-nav" onclick="window.location.href='estacionamento.html'">Estacionamento</button>
+      <button class="btn btn-nav" onclick="window.location.href='historico.html'">Histórico</button>
+      <button class="btn btn-nav" onclick="window.location.href='index.html'">Página Inicial</button>
+      <button class="btn btn-nav" onclick="sair()">Sair</button>
+    </div>
+  </nav>
+
+  <div class="container-top">
+    <div class="admin-info">
+      <h3>Suas funções como Administrador</h3>
+      <ul>
+        <li>Definir a estrutura física do estacionamento informando Largura × Altura do grid de vagas</li>
+        <li>O grid criado ficará visível em tempo real para os atendentes</li>
+        <li>Consultar o histórico completo de entradas e saídas do dia</li>
+        <li>Visualizar o status atual de cada vaga (disponível ou ocupada)</li>
+      </ul>
+    </div>
+    <div class="admin-botoes">
+      <button class="btn btn-primary" onclick="window.location.href='estacionamento.html'">Acessar Estacionamento</button>
+      <button class="btn btn-secondary" onclick="window.location.href='historico.html'">Registro / Histórico</button>
+    </div>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script>
+    verificarAcesso('admin');
+    function sair() {
+      localStorage.clear();
+      window.location.href = 'index.html';
+    }
+  </script>
+</body>
+</html>

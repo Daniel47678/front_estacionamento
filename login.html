@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <nav class="navbar">
+    <a class="navbar-logo" href="index.html">🅿 PARKING</a>
+    <div class="navbar-links">
+      <button class="btn btn-nav" onclick="window.location.href='index.html'">Início</button>
+      <button class="btn btn-nav" onclick="window.location.href='cadastro.html'">Cadastro</button>
+      <button class="btn btn-nav-ativo" onclick="window.location.href='login.html'">Login</button>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="card">
+      <h2>Entrar</h2>
+      <p class="subtitulo">Acesse com seus dados cadastrados</p>
+      <div id="mensagem" class="mensagem"></div>
+      <div class="form-group">
+        <input type="text" id="cpf" placeholder="CPF (000.000.000-00)" maxlength="14">
+        <input type="email" id="email" placeholder="E-mail">
+        <input type="password" id="senha" placeholder="Senha">
+      </div>
+      <button class="btn btn-primary" onclick="login()">Entrar</button>
+      <div class="link-alterno">
+        Não tem conta? <a href="cadastro.html">Cadastre-se</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script>
+    async function login() {
+      const cpf = document.getElementById('cpf').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const senha = document.getElementById('senha').value.trim();
+      const msg = document.getElementById('mensagem');
+      if (!cpf || !email || !senha) {
+        mostrarMensagem(msg, 'Preencha todos os campos.', 'erro');
+        return;
+      }
+      try {
+        const res = await fetch('http://localhost:3000/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ cpf, email, senha })
+        });
+        const data = await res.json();
+        if (!res.ok) { mostrarMensagem(msg, data.erro, 'erro'); return; }
+        localStorage.setItem('usuario', JSON.stringify(data.usuario));
+        mostrarMensagem(msg, 'Login efetuado! Redirecionando...', 'sucesso');
+        setTimeout(() => window.location.href = 'perfil.html', 1500);
+      } catch (e) {
+        mostrarMensagem(msg, 'Não foi possível conectar ao servidor.', 'erro');
+      }
+    }
+    function mostrarMensagem(el, texto, tipo) {
+      el.textContent = texto;
+      el.className = 'mensagem ' + tipo;
+      el.style.display = 'block';
+    }
+  </script>
+</body>
+</html>
